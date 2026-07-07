@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КЛИНОК · Барбершоп — мужская стрижка и бритьё</title>
+<meta name="description" content="КЛИНОК — премиальный барбершоп. Мужская стрижка, оформление бороды, королевское бритьё опасной бритвой. Запишись онлайн.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coal:#16181d;
+    --coal-2:#1c1f26;
+    --coal-3:#22262f;
+    --steel:#2c313b;
+    --line:#33383f;
+    --gold:#c8a24a;
+    --gold-soft:#d9b968;
+    --gold-deep:#9a7a2f;
+    --ink:#f3efe6;
+    --muted:#9aa0ab;
+    --muted-2:#6d7481;
+    --radius:4px;
+    --maxw:1200px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--coal);
+    color:var(--ink);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold);color:#111}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  h1,h2,h3,.display{font-family:'Oswald',sans-serif;letter-spacing:.5px}
+  .bebas{font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Oswald',sans-serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:3px;font-size:12px;
+    color:var(--gold);
+  }
+  .eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Oswald',sans-serif;font-weight:600;
+    text-transform:uppercase;letter-spacing:2px;font-size:14px;
+    padding:16px 30px;border-radius:var(--radius);
+    cursor:pointer;border:none;transition:all .3s var(--ease);
+    position:relative;
+  }
+  .btn-gold{
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));
+    color:#161208;box-shadow:0 8px 30px -12px rgba(200,162,74,.7);
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -12px rgba(200,162,74,.9)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    transition:background .4s var(--ease),border-color .4s var(--ease),padding .3s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    background:rgba(18,20,25,.86);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .logo{display:flex;align-items:center;gap:12px;font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px}
+  .logo .mark{
+    width:38px;height:38px;flex:0 0 38px;
+    display:grid;place-items:center;
+    border:1px solid var(--gold);border-radius:50%;
+    color:var(--gold);
+  }
+  .logo b{color:var(--gold);font-weight:400}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{
+    font-family:'Oswald',sans-serif;font-weight:500;
+    text-transform:uppercase;letter-spacing:1.5px;font-size:13px;
+    color:var(--muted);transition:color .25s;position:relative;padding:4px 0;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;
+    background:var(--gold);transition:width .3s var(--ease);
+  }
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:18px}
+  .nav-phone{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:1px;font-size:15px}
+
+  .burger{
+    display:none;width:44px;height:44px;border:1px solid var(--line);
+    border-radius:var(--radius);background:transparent;cursor:pointer;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .burger span{width:20px;height:2px;background:var(--ink);transition:.3s var(--ease)}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+  .mobile-menu{
+    position:fixed;inset:0;z-index:99;
+    background:linear-gradient(160deg,#111318,#181b21);
+    transform:translateX(100%);transition:transform .45s var(--ease);
+    display:flex;flex-direction:column;justify-content:center;padding:40px;
+  }
+  .mobile-menu.open{transform:translateX(0)}
+  .mobile-menu a{
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;
+    text-transform:uppercase;letter-spacing:2px;padding:14px 0;
+    border-bottom:1px solid var(--line);color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .mobile-menu a span{color:var(--gold);font-size:15px}
+  .mobile-menu .mm-foot{margin-top:36px;color:var(--muted);font-size:14px}
+  .mobile-menu .mm-foot b{display:block;color:var(--gold);font-family:'Oswald';font-size:22px;letter-spacing:1px;margin-top:4px}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:120px 0 60px;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 85% 10%,rgba(200,162,74,.14),transparent 55%),
+      radial-gradient(90% 80% at 10% 90%,rgba(60,70,90,.25),transparent 60%),
+      linear-gradient(160deg,#101216 0%,#16181d 45%,#0e0f13 100%);
+  }
+  .hero::before{
+    /* barber pole diagonal stripes accent */
+    content:"";position:absolute;inset:0;opacity:.05;pointer-events:none;
+    background-image:repeating-linear-gradient(45deg,var(--gold) 0 2px,transparent 2px 26px);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-10%;top:0;bottom:0;width:60%;
+    background:
+      radial-gradient(closest-side,rgba(200,162,74,.10),transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;position:relative;z-index:2}
+  .hero-content{max-width:640px}
+  .hero h1{
+    font-family:'Bebas Neue',sans-serif;font-weight:400;
+    font-size:clamp(56px,9vw,120px);line-height:.92;letter-spacing:1px;
+    margin:22px 0 20px;text-transform:uppercase;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold);position:relative;display:inline-block}
+  .hero h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;
+    background:linear-gradient(90deg,var(--gold),transparent);opacity:.35;z-index:-1;
+  }
+  .hero p.lead{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:34px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:38px;margin-top:52px;padding-top:34px;border-top:1px solid var(--line)}
+  .hero-stats .stat b{font-family:'Bebas Neue';font-size:40px;color:var(--gold);letter-spacing:1px;line-height:1}
+  .hero-stats .stat span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted-2);margin-top:6px}
+
+  /* hero visual card */
+  .hero-visual{position:relative;height:520px}
+  .razor-card{
+    position:absolute;inset:0;border-radius:8px;overflow:hidden;
+    border:1px solid var(--line);
+    background:
+      radial-gradient(80% 60% at 70% 20%,rgba(200,162,74,.18),transparent 60%),
+      linear-gradient(145deg,#20242c,#131519);
+    box-shadow:0 40px 80px -40px rgba(0,0,0,.8);
+  }
+  .razor-card .noise{position:absolute;inset:0;opacity:.06;background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+  .razor-card .pole{
+    position:absolute;left:34px;top:34px;bottom:34px;width:24px;border-radius:20px;
+    background:repeating-linear-gradient(45deg,var(--gold) 0 10px,#2a2e37 10px 20px);
+    box-shadow:inset 0 0 0 2px rgba(0,0,0,.3);
+    animation:pole 3s linear infinite;
+  }
+  @keyframes pole{to{background-position:0 -40px}}
+  .razor-card .plate{
+    position:absolute;right:34px;left:80px;bottom:34px;
+    background:rgba(14,15,19,.7);backdrop-filter:blur(4px);
+    border:1px solid var(--line);border-radius:6px;padding:22px;
+  }
+  .razor-card .plate .k{font-family:'Bebas Neue';font-size:26px;letter-spacing:1px}
+  .razor-card .plate .v{color:var(--gold);font-family:'Oswald';font-weight:600;letter-spacing:1px;font-size:14px;text-transform:uppercase}
+  .razor-card .badge{
+    position:absolute;right:30px;top:30px;
+    width:96px;height:96px;border-radius:50%;
+    border:1px dashed var(--gold);color:var(--gold);
+    display:grid;place-items:center;text-align:center;
+    font-family:'Bebas Neue';font-size:15px;line-height:1;letter-spacing:1px;
+    animation:spin 16s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero-scissors{
+    position:absolute;left:-30px;bottom:70px;font-size:60px;filter:grayscale(.2) drop-shadow(0 10px 20px rgba(0,0,0,.5));
+    animation:float 5s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-16px) rotate(-8deg)}}
+
+  /* marquee strip */
+  .strip{background:var(--gold);color:#161208;overflow:hidden;border-top:1px solid var(--gold-deep);border-bottom:1px solid var(--gold-deep)}
+  .strip .track{display:flex;gap:60px;white-space:nowrap;padding:14px 0;animation:marq 24s linear infinite;font-family:'Oswald';font-weight:700;text-transform:uppercase;letter-spacing:3px;font-size:15px}
+  .strip .track span{display:inline-flex;align-items:center;gap:60px}
+  .strip .track b{font-weight:700}
+  .strip .dot{width:6px;height:6px;background:#161208;border-radius:50%;display:inline-block}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative}
+  .pad{padding:110px 0}
+  .sec-head{max-width:640px;margin-bottom:56px}
+  .sec-head h2{
+    font-family:'Bebas Neue';font-size:clamp(40px,6vw,72px);line-height:.95;
+    text-transform:uppercase;letter-spacing:1px;margin:16px 0 14px;
+  }
+  .sec-head h2 em{font-style:normal;color:var(--gold)}
+  .sec-head p{color:var(--muted);font-size:17px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head.center .eyebrow{justify-content:center}
+
+  /* SERVICES */
+  #services{background:linear-gradient(180deg,var(--coal),var(--coal-2))}
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .svc{
+    background:linear-gradient(160deg,var(--coal-3),var(--coal-2));
+    border:1px solid var(--line);border-radius:6px;padding:30px;
+    display:flex;gap:22px;align-items:flex-start;
+    transition:transform .4s var(--ease),border-color .4s,background .4s;
+    position:relative;overflow:hidden;
+  }
+  .svc::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);
+    transform:scaleY(0);transform-origin:top;transition:transform .4s var(--ease);
+  }
+  .svc:hover{transform:translateY(-6px);border-color:rgba(200,162,74,.5)}
+  .svc:hover::before{transform:scaleY(1)}
+  .svc .ico{
+    width:58px;height:58px;flex:0 0 58px;border-radius:8px;
+    display:grid;place-items:center;font-size:28px;
+    background:radial-gradient(circle at 30% 30%,#2c313b,#1a1d23);
+    border:1px solid var(--line);
+  }
+  .svc .body{flex:1}
+  .svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px}
+  .svc h3{font-family:'Oswald';font-weight:600;font-size:21px;text-transform:uppercase;letter-spacing:.5px}
+  .svc .price{font-family:'Bebas Neue';font-size:30px;color:var(--gold);white-space:nowrap;letter-spacing:1px}
+  .svc p{color:var(--muted);font-size:15px}
+  .svc .dur{display:inline-flex;align-items:center;gap:7px;margin-top:12px;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted-2);font-family:'Oswald'}
+
+  /* MASTERS */
+  .masters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .master{
+    border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    background:var(--coal-2);transition:transform .4s var(--ease),border-color .4s;
+  }
+  .master:hover{transform:translateY(-8px);border-color:rgba(200,162,74,.5)}
+  .master .av{
+    height:230px;position:relative;display:grid;place-items:center;
+    overflow:hidden;
+  }
+  .master .initials{
+    font-family:'Bebas Neue';font-size:76px;color:rgba(243,239,230,.9);letter-spacing:2px;
+    position:relative;z-index:2;text-shadow:0 6px 20px rgba(0,0,0,.4);
+  }
+  .master .av::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.14) 0 3px,transparent 3px 8px)}
+  .master:nth-child(1) .av{background:linear-gradient(150deg,#3a3f4b,#20242c)}
+  .master:nth-child(2) .av{background:linear-gradient(150deg,#4a3b25,#241d12)}
+  .master:nth-child(3) .av{background:linear-gradient(150deg,#2f3a3d,#171f21)}
+  .master:nth-child(4) .av{background:linear-gradient(150deg,#3d2f36,#1f171c)}
+  .master .info{padding:20px}
+  .master .info h3{font-family:'Oswald';font-weight:600;font-size:19px;text-transform:uppercase;letter-spacing:.5px}
+  .master .info .role{color:var(--gold);font-family:'Oswald';font-size:12px;text-transform:uppercase;letter-spacing:2px;margin:4px 0 12px}
+  .master .info .exp{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}
+  .master .info .exp b{color:var(--ink);font-family:'Oswald';font-weight:500}
+
+  /* GALLERY */
+  #gallery{background:linear-gradient(180deg,var(--coal-2),var(--coal))}
+  .gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:180px;gap:14px}
+  .tile{
+    border-radius:6px;overflow:hidden;position:relative;cursor:pointer;
+    border:1px solid var(--line);transition:transform .4s var(--ease);
+    display:flex;align-items:flex-end;padding:18px;
+  }
+  .tile:hover{transform:scale(1.02)}
+  .tile .lbl{position:relative;z-index:2;font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:14px;transform:translateY(8px);opacity:0;transition:.35s var(--ease)}
+  .tile:hover .lbl{transform:translateY(0);opacity:1}
+  .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,14,.7),transparent 60%);opacity:.4;transition:opacity .35s}
+  .tile:hover::after{opacity:.85}
+  .tile .glyph{position:absolute;right:14px;top:12px;font-size:22px;opacity:.6;z-index:2}
+  .tile.big{grid-row:span 2;grid-column:span 2}
+  .g1{background:radial-gradient(120% 100% at 20% 10%,#4a3d22,#1a1712)}
+  .g2{background:linear-gradient(135deg,#2c333d,#14171c)}
+  .g3{background:radial-gradient(100% 100% at 80% 20%,#33413f,#141a19)}
+  .g4{background:linear-gradient(160deg,#3b2e33,#171214)}
+  .g5{background:conic-gradient(from 210deg at 60% 40%,#2a2f38,#3a3220,#20242c)}
+  .g6{background:linear-gradient(135deg,#242a33,#3a3320)}
+  .g7{background:radial-gradient(90% 90% at 30% 80%,#3a3f4b,#181b21)}
+
+  /* REVIEWS */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .review{
+    background:linear-gradient(160deg,var(--coal-3),var(--coal-2));
+    border:1px solid var(--line);border-radius:8px;padding:30px;position:relative;
+    transition:transform .4s var(--ease),border-color .4s;
+  }
+  .review:hover{transform:translateY(-6px);border-color:rgba(200,162,74,.4)}
+  .review .quote{position:absolute;right:24px;top:12px;font-family:'Bebas Neue';font-size:80px;color:rgba(200,162,74,.16);line-height:1}
+  .review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:16px;font-size:15px}
+  .review p{font-size:15.5px;color:#d7dae0;margin-bottom:22px;position:relative;z-index:2}
+  .review .who{display:flex;align-items:center;gap:14px}
+  .review .who .ini{
+    width:46px;height:46px;border-radius:50%;flex:0 0 46px;display:grid;place-items:center;
+    font-family:'Oswald';font-weight:600;color:#161208;
+    background:linear-gradient(135deg,var(--gold-soft),var(--gold-deep));
+  }
+  .review .who b{font-family:'Oswald';font-weight:600;letter-spacing:.5px;display:block}
+  .review .who span{font-size:12px;color:var(--muted-2);text-transform:uppercase;letter-spacing:1.5px}
+
+  /* BOOKING */
+  #booking{background:
+    radial-gradient(100% 80% at 90% 0%,rgba(200,162,74,.12),transparent 55%),
+    linear-gradient(180deg,var(--coal),#0f1115);
+  }
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .book-info .eyebrow{margin-bottom:16px}
+  .book-info h2{font-family:'Bebas Neue';font-size:clamp(40px,6vw,72px);line-height:.95;text-transform:uppercase;margin-bottom:20px}
+  .book-info h2 em{font-style:normal;color:var(--gold)}
+  .book-info>p{color:var(--muted);font-size:17px;margin-bottom:34px;max-width:440px}
+  .contact-list{display:flex;flex-direction:column;gap:2px;margin-bottom:30px}
+  .contact-item{display:flex;gap:18px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+  .contact-item .ci{width:44px;height:44px;flex:0 0 44px;border-radius:8px;display:grid;place-items:center;font-size:20px;background:var(--coal-3);border:1px solid var(--line)}
+  .contact-item .ct span{font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted-2);font-family:'Oswald'}
+  .contact-item .ct b{display:block;font-family:'Oswald';font-weight:500;font-size:17px;margin-top:2px}
+  .hours{display:grid;grid-template-columns:1fr auto;gap:6px 20px;font-size:14px;color:var(--muted)}
+  .hours .d{color:var(--ink);font-family:'Oswald';letter-spacing:.5px}
+  .hours .open{color:var(--gold)}
+
+  .book-form{
+    background:linear-gradient(160deg,var(--coal-3),var(--coal-2));
+    border:1px solid var(--line);border-radius:10px;padding:34px;
+    box-shadow:0 40px 80px -50px rgba(0,0,0,.9);
+  }
+  .book-form h3{font-family:'Bebas Neue';font-size:34px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+  .book-form .sub{color:var(--muted);font-size:14px;margin-bottom:26px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-family:'Oswald';font-size:12px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px}
+  .field input,.field select{
+    width:100%;background:var(--coal);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 16px;color:var(--ink);font-family:'Inter';font-size:15px;transition:border-color .25s,box-shadow .25s;
+  }
+  .field input::placeholder{color:var(--muted-2)}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,162,74,.14)}
+  .field select{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);background-position:calc(100% - 20px) center,calc(100% - 15px) center;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .book-form .btn{width:100%;justify-content:center;margin-top:8px}
+  .form-note{font-size:12px;color:var(--muted-2);text-align:center;margin-top:14px}
+  .form-ok{display:none;text-align:center;padding:14px;margin-top:16px;border:1px solid rgba(200,162,74,.4);border-radius:var(--radius);background:rgba(200,162,74,.08);color:var(--gold-soft);font-family:'Oswald';letter-spacing:1px;text-transform:uppercase;font-size:14px}
+  .form-ok.show{display:block}
+
+  /* FOOTER */
+  footer{background:#0d0e12;border-top:1px solid var(--line);padding:70px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px}
+  .foot-brand .logo{margin-bottom:18px}
+  .foot-brand p{color:var(--muted);font-size:14px;max-width:280px}
+  .foot-social{display:flex;gap:12px;margin-top:22px}
+  .foot-social a{width:42px;height:42px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;transition:.3s var(--ease);color:var(--muted)}
+  .foot-social a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+  .foot-col h4{font-family:'Oswald';font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:13px;color:var(--ink);margin-bottom:18px}
+  .foot-col a,.foot-col p{display:block;color:var(--muted);font-size:14px;margin-bottom:12px;transition:color .25s}
+  .foot-col a:hover{color:var(--gold)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .foot-bottom .demo{font-size:12px;color:var(--muted-2);letter-spacing:.5px}
+  .foot-bottom .cp{font-size:13px;color:var(--muted)}
+
+  /* reveal animation */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}
+  .reveal.d2{transition-delay:.16s}
+  .reveal.d3{transition-delay:.24s}
+  .reveal.d4{transition-delay:.32s}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:1000px){
+    .masters-grid{grid-template-columns:repeat(2,1fr)}
+    .gal-grid{grid-template-columns:repeat(2,1fr)}
+    .rev-grid{grid-template-columns:1fr}
+    .hero-grid{grid-template-columns:1fr}
+    .hero-visual{display:none}
+  }
+  @media (max-width:860px){
+    .nav-links,.nav-cta .btn,.nav-phone{display:none}
+    .burger{display:flex}
+    .book-grid{grid-template-columns:1fr;gap:40px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .pad{padding:76px 0}
+    .services-grid{grid-template-columns:1fr}
+    .svc{padding:24px;flex-direction:column;gap:16px}
+    .hero-stats{gap:24px;flex-wrap:wrap}
+    .foot-grid{grid-template-columns:1fr}
+    .tile.big{grid-column:span 2}
+    .two{grid-template-columns:1fr}
+    .foot-bottom{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:420px){
+    .gal-grid{grid-template-columns:1fr;grid-auto-rows:150px}
+    .tile.big{grid-column:span 1;grid-row:span 1}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo">
+      <span class="mark">✂</span>КЛИН<b>OK</b>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Услуги</a>
+      <a href="#masters">Мастера</a>
+      <a href="#gallery">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#booking">Контакты</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="nav-phone">+7 (495) 120-84-16</span>
+      <a href="#booking" class="btn btn-gold">Записаться</a>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Услуги <span>01</span></a>
+  <a href="#masters">Мастера <span>02</span></a>
+  <a href="#gallery">Работы <span>03</span></a>
+  <a href="#reviews">Отзывы <span>04</span></a>
+  <a href="#booking">Записаться <span>05</span></a>
+  <div class="mm-foot">
+    Москва, Большая Дмитровка, 14
+    <b>+7 (495) 120-84-16</b>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-content">
+      <span class="eyebrow reveal">Барбершоп с 2014 года · Москва</span>
+      <h1 class="reveal d1">Стальная<br><em>дисциплина</em><br>стиля</h1>
+      <p class="lead reveal d2">Мужские стрижки, борода и королевское бритьё опасной бритвой. Здесь пахнет кожей, сталью и хорошим одеколоном — а не «салоном красоты».</p>
+      <div class="hero-actions reveal d3">
+        <a href="#booking" class="btn btn-gold">Запишись на стрижку →</a>
+        <a href="#services" class="btn btn-ghost">Услуги и цены</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div class="stat"><b>11</b><span>лет у кресла</span></div>
+        <div class="stat"><b>6</b><span>мастеров</span></div>
+        <div class="stat"><b>28к</b><span>стрижек</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal d2">
+      <div class="razor-card">
+        <div class="noise"></div>
+        <div class="pole"></div>
+        <div class="badge">С 2014<br>КЛИНОК<br>MSK</div>
+        <div class="plate">
+          <div class="k">Классика и фейд</div>
+          <div class="v">Запись сегодня · свободно 4 окна</div>
+        </div>
+      </div>
+      <div class="hero-scissors">🪒</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="strip" aria-hidden="true">
+  <div class="track">
+    <span><b>Мужская стрижка</b><i class="dot"></i><b>Оформление бороды</b><i class="dot"></i><b>Королевское бритьё</b><i class="dot"></i><b>Отец + сын</b><i class="dot"></i><b>Камуфляж седины</b><i class="dot"></i></span>
+    <span><b>Мужская стрижка</b><i class="dot"></i><b>Оформление бороды</b><i class="dot"></i><b>Королевское бритьё</b><i class="dot"></i><b>Отец + сын</b><i class="dot"></i><b>Камуфляж седины</b><i class="dot"></i></span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Прайс</span>
+      <h2>Услуги <em>мастерской</em></h2>
+      <p>Никаких «пакетов» и навязанных допов. Только то, что делает мужчину собранным. Цена фиксированная — узнаёшь до кресла.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal">
+        <div class="ico">💈</div>
+        <div class="body">
+          <div class="svc-top"><h3>Мужская стрижка</h3><div class="price">2 200 ₽</div></div>
+          <p>Классика, фейд, андеркат или площадка. Мытьё, укладка и разбор формы под твою голову и характер.</p>
+          <div class="dur">⏱ 60 минут · с укладкой</div>
+        </div>
+      </div>
+      <div class="svc reveal d1">
+        <div class="ico">🧔</div>
+        <div class="body">
+          <div class="svc-top"><h3>Оформление бороды</h3><div class="price">1 500 ₽</div></div>
+          <p>Моделирование контура машинкой и опасной бритвой, горячее полотенце, масло и финишный камуфляж.</p>
+          <div class="dur">⏱ 40 минут · горячее полотенце</div>
+        </div>
+      </div>
+      <div class="svc reveal d2">
+        <div class="ico">🪒</div>
+        <div class="body">
+          <div class="svc-top"><h3>Королевское бритьё</h3><div class="price">2 400 ₽</div></div>
+          <p>Опасная бритва, два полотенца, предбритьевое масло и бальзам. Ритуал, ради которого возвращаются.</p>
+          <div class="dur">⏱ 50 минут · опасная бритва</div>
+        </div>
+      </div>
+      <div class="svc reveal d3">
+        <div class="ico">👨‍👦</div>
+        <div class="body">
+          <div class="svc-top"><h3>Отец + сын</h3><div class="price">3 400 ₽</div></div>
+          <p>Две стрижки подряд в соседних креслах. Пока стрижёшься ты — рядом стрижётся наследник. Кола сыну за счёт заведения.</p>
+          <div class="dur">⏱ 80 минут · два кресла</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section id="masters" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Команда</span>
+      <h2>Мастера <em>у кресла</em></h2>
+      <p>Каждый — со своим почерком. Записывайся к конкретному барберу или доверься тому, кто свободен раньше.</p>
+    </div>
+    <div class="masters-grid">
+      <div class="master reveal">
+        <div class="av"><span class="initials">ИВ</span></div>
+        <div class="info">
+          <h3>Иван Волков</h3>
+          <div class="role">Топ-барбер · основатель</div>
+          <div class="exp"><span>Стаж</span><b>11 лет</b></div>
+        </div>
+      </div>
+      <div class="master reveal d1">
+        <div class="av"><span class="initials">ТК</span></div>
+        <div class="info">
+          <h3>Тимур Карим</h3>
+          <div class="role">Фейд и классика</div>
+          <div class="exp"><span>Стаж</span><b>8 лет</b></div>
+        </div>
+      </div>
+      <div class="master reveal d2">
+        <div class="av"><span class="initials">ДС</span></div>
+        <div class="info">
+          <h3>Денис Соколов</h3>
+          <div class="role">Борода и бритьё</div>
+          <div class="exp"><span>Стаж</span><b>6 лет</b></div>
+        </div>
+      </div>
+      <div class="master reveal d3">
+        <div class="av"><span class="initials">АГ</span></div>
+        <div class="info">
+          <h3>Артём Громов</h3>
+          <div class="role">Барбер · колорист</div>
+          <div class="exp"><span>Стаж</span><b>5 лет</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="pad">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow">Портфолио</span>
+      <h2>Наши <em>работы</em></h2>
+      <p>Фактура, линии и чистые контуры. Немного того, что выходит из-под наших ножниц и бритвы.</p>
+    </div>
+    <div class="gal-grid">
+      <div class="tile big g1 reveal"><span class="glyph">💈</span><span class="lbl">Классический помпадур</span></div>
+      <div class="tile g2 reveal d1"><span class="glyph">✂</span><span class="lbl">Скин-фейд</span></div>
+      <div class="tile g3 reveal d2"><span class="glyph">🧔</span><span class="lbl">Борода-эспаньолка</span></div>
+      <div class="tile g4 reveal d1"><span class="glyph">🪒</span><span class="lbl">Гладкое бритьё</span></div>
+      <div class="tile g5 reveal d2"><span class="glyph">💇‍♂️</span><span class="lbl">Андеркат</span></div>
+      <div class="tile big g7 reveal d3"><span class="glyph">🔥</span><span class="lbl">Текстурный кроп</span></div>
+      <div class="tile g6 reveal d1"><span class="glyph">⚡</span><span class="lbl">Площадка</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="pad">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Отзывы</span>
+      <h2>Что говорят <em>клиенты</em></h2>
+      <p>Средняя оценка 4.9 из 5 по 640+ отзывам на картах. Вот несколько из них.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="review reveal">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>Хожу к Ивану третий год. Ни разу не вышел недовольным. Здесь реально слушают, что тебе надо, а не стригут «как обычно». Атмосфера — как в закрытом клубе.</p>
+        <div class="who"><span class="ini">МК</span><div><b>Максим Королёв</b><span>предприниматель</span></div></div>
+      </div>
+      <div class="review reveal d1">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>Пришёл на королевское бритьё ради интереса — теперь это мой ритуал раз в две недели. Горячее полотенце, опасная бритва, кофе. Выходишь другим человеком.</p>
+        <div class="who"><span class="ini">РА</span><div><b>Руслан Ахметов</b><span>архитектор</span></div></div>
+      </div>
+      <div class="review reveal d2">
+        <div class="quote">“</div>
+        <div class="stars">★★★★★</div>
+        <p>Водил сына первый раз — боялись, что будет капризничать. Мастер нашёл подход за минуту. Стрижка «отец + сын» теперь наша семейная традиция.</p>
+        <div class="who"><span class="ini">ГЛ</span><div><b>Георгий Лапин</b><span>инженер</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="pad">
+  <div class="wrap book-grid">
+    <div class="book-info reveal">
+      <span class="eyebrow">Запись</span>
+      <h2>Займи <em>кресло</em></h2>
+      <p>Оставь заявку — перезвоним в течение 15 минут и подберём удобное время. Или просто позвони, мы всегда на связи.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="ci">📍</div>
+          <div class="ct"><span>Адрес</span><b>Москва, Большая Дмитровка, 14</b></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci">📞</div>
+          <div class="ct"><span>Телефон</span><b>+7 (495) 120-84-16</b></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci">✉️</div>
+          <div class="ct"><span>Почта</span><b>zapis@klinok-barber.ru</b></div>
+        </div>
+      </div>
+      <div class="hours">
+        <span class="d">Пн — Пт</span><span class="open">10:00 — 22:00</span>
+        <span class="d">Суббота</span><span class="open">10:00 — 21:00</span>
+        <span class="d">Воскресенье</span><span class="open">11:00 — 20:00</span>
+      </div>
+    </div>
+
+    <form class="book-form reveal d1" id="bookForm" novalidate>
+      <h3>Онлайн-запись</h3>
+      <p class="sub">Заполни форму — и мы придержим за тобой время.</p>
+      <div class="field">
+        <label for="name">Как тебя зовут</label>
+        <input type="text" id="name" placeholder="Например, Александр" required>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="phone">Телефон</label>
+          <input type="tel" id="phone" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="field">
+          <label for="date">Дата</label>
+          <input type="date" id="date" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="service">Услуга</label>
+        <select id="service">
+          <option>Мужская стрижка — 2 200 ₽</option>
+          <option>Оформление бороды — 1 500 ₽</option>
+          <option>Королевское бритьё — 2 400 ₽</option>
+          <option>Отец + сын — 3 400 ₽</option>
+          <option>Не знаю, подскажите</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="master">Мастер</label>
+        <select id="master">
+          <option>Любой свободный</option>
+          <option>Иван Волков</option>
+          <option>Тимур Карим</option>
+          <option>Денис Соколов</option>
+          <option>Артём Громов</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-gold">Записаться в КЛИНОК →</button>
+      <p class="form-note">Нажимая кнопку, ты соглашаешься на обработку данных для записи.</p>
+      <div class="form-ok" id="formOk">✓ Заявка принята — перезвоним в течение 15 минут</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span class="mark">✂</span>КЛИН<b>OK</b></a>
+        <p>Мужской барбершоп в центре Москвы. Сталь, кожа и характер с 2014 года.</p>
+        <div class="foot-social">
+          <a href="#" aria-label="Telegram">✈️</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="VK">🅥</a>
+          <a href="#" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Услуги</h4>
+        <a href="#services">Мужская стрижка</a>
+        <a href="#services">Оформление бороды</a>
+        <a href="#services">Королевское бритьё</a>
+        <a href="#services">Отец + сын</a>
+      </div>
+      <div class="foot-col">
+        <h4>Барбершоп</h4>
+        <a href="#masters">Мастера</a>
+        <a href="#gallery">Работы</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#booking">Записаться</a>
+      </div>
+      <div class="foot-col">
+        <h4>Контакты</h4>
+        <p>Б. Дмитровка, 14</p>
+        <p>+7 (495) 120-84-16</p>
+        <p>Ежедневно 10:00–22:00</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="cp">© 2026 КЛИНОК · Барбершоп. Все права защищены.</span>
+      <span class="demo">Демо-работа · дизайн и разработка на заказ</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav background
+  var nav = document.getElementById('nav');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 20){ nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+  }, {passive:true});
+
+  // Burger / mobile menu
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  function toggleMenu(){
+    burger.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+  burger.addEventListener('click', toggleMenu);
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      burger.classList.remove('open');
+      menu.classList.remove('open');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // Scroll reveal
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // Booking form
+  var form = document.getElementById('bookForm');
+  var ok = document.getElementById('formOk');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('name');
+    var phone = document.getElementById('phone');
+    if(!name.value.trim() || !phone.value.trim()){
+      if(!name.value.trim()) name.focus(); else phone.focus();
+      return;
+    }
+    ok.classList.add('show');
+    form.querySelector('button').textContent = 'Готово ✓';
+    setTimeout(function(){
+      ok.classList.remove('show');
+      form.reset();
+      form.querySelector('button').innerHTML = 'Записаться в КЛИНОК →';
+    }, 4000);
+  });
+
+  // Prefill date min = today
+  var dt = document.getElementById('date');
+  if(dt){ dt.min = new Date().toISOString().split('T')[0]; }
+</script>
+</body>
+</html>
